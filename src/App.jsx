@@ -135,15 +135,19 @@ function ProfileLanding() {
 const STACK = [
   {
     group: "backend",
-    items: ["Java (OOP)", "Estructuras de datos", "Lógica de negocio y validación"],
+    items: ["Java","Python", "Spring Boot","Django","Node.js"],
   },
   {
     group: "frontend",
-    items: ["React", "Vite", "Tailwind CSS", "HTML / CSS / JS"],
+    items: ["Angular","React", "Vite", "Tailwind CSS", "HTML / CSS / JS"],
+  },
+  {
+    group:"Datos  y nube",
+    items:["MYSQL","PostgreSQL","MongoDB","redis","AWS","Docker","Kubernetes"]
   },
   {
     group: "herramientas",
-    items: ["Git & GitHub", "Vercel", "Debugging & manejo de excepciones"],
+    items: ["Git & GitHub", "Vercel", "Render"],
   },
 ];
 
@@ -151,7 +155,7 @@ function Stack() {
   return (
     <section id="stack" className="px-6 md:px-16 py-24 border-t border-line">
       <SectionLabel index="01" name="Stack técnico" />
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-4 gap-6">
         {STACK.map((s) => (
           <div key={s.group} className="bg-panel border border-line rounded-lg p-6 hover:border-cyan/40 transition-colors">
             <p className="font-mono text-xs text-red mb-4">// {s.group}</p>
@@ -169,50 +173,80 @@ function Stack() {
     </section>
   );
 }
-
+const GH = "https://github.com/JhonOlivera/";
 const COMMITS = [
   {
-    hash: "5e21a44",
+    hash: "b71d3e9",
     ref: "HEAD",
+    title: "InvenPro",
+    body: "Sistema de inventario full-stack. Backend en Spring Boot con arquitectura por capas y autenticación; frontend en Angular 19 con MySQL. Módulos de productos, categorías, ventas (con descuento automático de stock) y dashboard.",
+    tags: ["Spring Boot", "Angular 19", "MySQL"],
+    repo: GH + "InvenPro",
+  },
+  {
+    hash: "e4a90c2",
+    ref: "HEAD~1",
+    title: "gestor-productos — Docker Compose",
+    body: "API REST con Spring Boot, MySQL y seguridad JWT, con Swagger, validaciones y manejo global de errores. Orquestada con Docker Compose.",
+    tags: ["Spring Boot", "MySQL", "JWT", "Docker"],
+    repo: GH + "proyecto03-docker-compose-gestor-productos",
+  },
+  {
+    hash: "2f8b6d1",
+    ref: "HEAD~2",
+    title: "taller-chat-socketio",
+    body: "Chat en tiempo real con Node.js y Socket.IO, completando la lógica de servidor y cliente del taller.",
+    tags: ["Node.js", "Socket.IO"],
+    repo: GH + "taller-chat-socketio",
+  },
+  {
+    hash: "5e21a44",
+    ref: "HEAD~3",
     title: "sistema-gestion-tienda-barrio",
     body: "Sistema de gestión para una tienda de barrio, desarrollado en Java como proyecto final de Programación Orientada a Objetos y Estructuras de Datos.",
     tags: ["Java", "POO", "Estructuras de datos"],
+    repo: GH + "sistema-gestion-tienda-barrio",
   },
   {
     hash: "c98b2f0",
-    ref: "HEAD~1",
+    ref: "HEAD~4",
     title: "DS_JAVA_IA — gestor de inventario",
     body: "Proyecto de gestión de inventario en Java con arquitectura de cuatro clases (App, Menu, Operaciones, Validador).",
     tags: ["Java"],
+    repo: GH + "DS_JAVA_IA",
   },
   {
     hash: "71fa9c3",
-    ref: "HEAD~2",
+    ref: "HEAD~5",
     title: "Sistema-Gestor-Reservas",
     body: "Gestor de reservas en Java (CLI). Práctica de fundamentos: arreglos paralelos, validación y lógica de negocio.",
     tags: ["Java"],
+    repo: GH + "Sistema-Gestor-Reservas",
   },
   {
     hash: "a3f9c1e",
-    ref: "HEAD~3",
+    ref: "HEAD~6",
     title: "landing-tienda — Maurotex",
     body: "Landing de producto para la tienda de ropa de un familiar. Primer proyecto frontend: scaffolding con Vite, estructura de componentes y despliegue en Vercel.",
     tags: ["React", "Vite", "Tailwind", "Vercel"],
+    repo: GH + "landing-tienda",
     link: "landing-tienda-ufey.vercel.app",
   },
   {
     hash: "4d0e7b2",
-    ref: "HEAD~4",
+    ref: "HEAD~7",
     title: "barbershop-system",
-    body: "Sistema de gestión de citas para una barbería.",
-    tags: ["Java"],
+    body: "Sistema de reservas para barberías. En desarrollo: por ahora corre solo en local.",
+    tags: ["En desarrollo"],
+    repo: GH + "barbershop-system",
   },
   {
     hash: "8c15af6",
-    ref: "HEAD~5",
+    ref: "HEAD~8",
     title: "Sistema-Gestión-Citas-Medicas",
     body: "Sistema de gestión de citas médicas: administra pacientes, médicos y citas, con validación de disponibilidad y un dashboard de estadísticas.",
     tags: ["Java", "POO", "Citas médicas"],
+    repo: GH + "Sistema-Gesti-n-Citas-Medicas",
   },
 ];
 
@@ -240,10 +274,25 @@ function GitLog() {
                     {t}
                   </span>
                 ))}
+                                {c.repo && (
+                  <a
+                    href={c.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-[11px] px-2 py-1 rounded bg-panel2 border border-line text-red/90 hover:border-red/60 transition-colors"
+                  >
+                    ↗ GitHub
+                  </a>
+                )}
                 {c.link && (
-                  <span className="font-mono text-[11px] px-2 py-1 rounded bg-panel2 border border-line text-red/90">
-                    ↗ {c.link}
-                  </span>
+                  <a
+                    href={`https://${c.link}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-[11px] px-2 py-1 rounded bg-panel2 border border-line text-red/90 hover:border-red/60 transition-colors"
+                  >
+                    ↗ demo
+                  </a>
                 )}
               </div>
             </div>
@@ -255,19 +304,19 @@ function GitLog() {
 }
 
 function Education() {
-  const pct = Math.round((89 / 172) * 100);
+  const pct = Math.round((94 / 172) * 100);
   return (
     <section id="educacion" className="px-6 md:px-16 py-24 border-t border-line">
       <SectionLabel index="03" name="Educación" />
       <div className="bg-panel border border-line rounded-lg p-6 md:p-8 max-w-2xl">
         <div className="flex flex-wrap justify-between items-start gap-2 mb-1">
           <h3 className="font-mono font-bold text-lg text-ink">Ingeniería de Sistemas</h3>
-          <span className="font-mono text-xs text-cyan">6° semestre</span>
+          <span className="font-mono text-xs text-cyan">7° semestre</span>
         </div>
         <p className="font-sans text-sm text-muted mb-6">Universidad de Ibagué — Ibagué, Colombia</p>
         <div className="flex justify-between font-mono text-xs text-muted mb-2">
           <span>progreso del pensum</span>
-          <span className="text-ink">89 / 172 créditos</span>
+          <span className="text-ink">94 / 172 créditos</span>
         </div>
         <div className="h-2 w-full bg-panel2 rounded-full overflow-hidden border border-line">
           <div
@@ -276,6 +325,9 @@ function Education() {
           />
         </div>
         <p className="font-mono text-[11px] text-muted mt-2">{pct}% completado</p>
+                <p className="font-sans text-sm text-muted mt-6 pt-6 border-t border-line">
+          <span className="font-mono text-xs text-cyan">aws</span> · Curso de AWS con labs prácticos — completado (~95%)
+        </p>
       </div>
     </section>
   );
