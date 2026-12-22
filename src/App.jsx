@@ -1,4 +1,4 @@
-import { Code2, Mail, MessageCircleMore, FolderGit2, ArrowUpRight, ArrowDown, Link2 } from "lucide-react";
+import { Code2, Mail, MessageCircleMore, FolderGit2, ArrowUpRight, ArrowDown, Link2, FileDown } from "lucide-react";
 import jhonPhoto from "./assets/jhon.png";
 
 function SectionLabel({ index, name }) {
@@ -48,6 +48,14 @@ const LINKS = [
     label: "Enviar correo",
     icon: Mail,
     href: "mailto:jhonedwinolivera2018@gmail.com",
+    external: true,
+  },
+    {
+    n: "06",
+    group: "DOCUMENTO",
+    label: "Descargar CV (PDF)",
+    icon: FileDown,
+    href: "/CV-Jhon-Olivera.pdf",
     external: true,
   },
 ];
@@ -143,11 +151,11 @@ const STACK = [
   },
   {
     group:"Datos  y nube",
-    items:["MYSQL","PostgreSQL","MongoDB","redis","AWS","Docker","Kubernetes"]
+    items:["MYSQL","PostgreSQL","MongoDB","Redis","AWS","Docker","Kubernetes"]
   },
   {
     group: "herramientas",
-    items: ["Git & GitHub", "Vercel", "Render"],
+    items: ["Git & GitHub", "Vercel", "Render","Railway"],
   },
 ];
 
@@ -374,7 +382,6 @@ function Contact() {
         </a>
       </div>
       <p className="mt-10 font-mono text-[11px] text-muted">
-        $ echo "gracias por leer" — build compilado sin errores.
       </p>
     </section>
   );
